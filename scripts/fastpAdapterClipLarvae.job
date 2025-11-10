@@ -1,0 +1,63 @@
+#!/bin/bash
+##SBATCH --account=ucb290_asc1
+#SBATCH --partition=amilan
+#SBATCH --qos=normal
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH --ntasks-per-node=4
+#SBATCH --time=01:00:00                                                                                                 #hour:minutes:seconds
+#SBATCH --job-name fastp
+#SBATCH --output=fastp.%A_%a.log
+##SBATCH --mail-type=NONE
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mara.heilig@ucdenver.edu
+##SBATCH --mem 120G
+#SBATCH --array 0-15%16
+
+# Set the input and output directories
+inputDir="/scratch/alpine/mheilig@xsede.org/raw"
+outputDir="/scratch/alpine/mheilig@xsede.org/larv/trimmedData"
+reportDir="/scratch/alpine/mheilig@xsede.org/larv/fastpReports"
+
+# Create output and report directories if they don't exist
+mkdir -p "$outputDir"
+mkdir -p "$reportDir"
+
+# Change to the input directory to make file handling easier
+cd "$inputDir"
+
+# Collect all R1 FASTQ file names into an array
+fastqFiles=(*_R1_001.fastq.gz)
+
+
+# Set the fastq files for the current array job
+fastqFile="${fastqFiles[$SLURM_ARRAY_TASK_ID]}"
+read2="${fastqFile/_R1_001.fastq.gz/_R2_001.fastq.gz}"
+reportName="${fastqFile%%_R1_001.fastq.gz}"
+
+
+# Logging after variables are set
+echo "[$(date)] Starting SLURM job ID: $SLURM_JOB_ID, Array Task ID: $SLURM_ARRAY_TASK_ID"
+echo "Working directory: $(pwd)"
+echo "Input file: $fastqFile"
+echo "Paired file: $read2"
+echo "[$(date)] Running fastp on $fastqFile and $read2"
+
+# Run fastp to trim adapters and generate reports
+/scratch/alpine/mheilig@xsede.org/lib/fastp/fastp -i "$fastqFile" \
+	-I "$read2" \
+	-o "$outputDir/${reportName}_R1_trimmed.fastq.gz" \
+	-O "$outputDir/${reportName}_R2_trimmed.fastq.gz" \
+	--disable_quality_filtering \
+	--length_required 30 \
+	--detect_adapter_for_pe \
+	--html "$reportDir/${reportName}.fastp.html" \
+	--thread 4
+
+if [ $? -eq 0 ]; then
+  echo "[$(date)] fastp completed successfully for $reportName"
+else
+  echo "[$(date)] fastp failed for $reportName"
+fi
+
+echo "[$(date)] Job finished"
