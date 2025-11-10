@@ -1,0 +1,43 @@
+#!/bin/bash
+##SBATCH --account=ucb290_asc1
+#SBATCH --partition=amilan
+#SBATCH --qos=normal
+#SBATCH --nodes=1
+#SBATCH --ntasks=1 ##changed from 12
+#SBATCH --ntasks-per-node=12
+#SBATCH --time=02:30:00                                                                                                 #hour:minutes:seconds
+#SBATCH --job-name starMapArray
+#SBATCH --output=starMapArray.%A_%a.log
+#SBATCH --mail-type=ALL
+##SBATCH --mail-type=END
+#SBATCH --mail-user=mara.heilig@ucdenver.edu
+#SBATCH --mem 65G##only ended up using 6.16g per node
+#SBATCH --array 0-15
+          #no throttle
+
+
+cd /scratch/alpine/mheilig@xsede.org/larv/trimmedData
+
+# read file names into array
+forwardReads=($(ls | grep "R1_trimmed.fastq.gz"))
+read1=${forwardReads[$SLURM_ARRAY_TASK_ID]}
+#read1=${forwardReads[0]}
+export read1
+read2=`perl -e '$var=$ENV{read1}; $var =~ s/(R1_trimmed.fastq.gz)/R2_trimmed.fastq.gz/ ; print "$var"'`
+
+# last two filters remove all multi-mappers from output, making the file sizes much more maneagable
+# STAR version=2.7.6a
+/scratch/alpine/mheilig@xsede.org/lib/STAR-2.7.6a/source/STAR --runThreadN 12 \
+	--genomeDir /scratch/alpine/mheilig@xsede.org/genome/r6.49/STARIndex \
+	--readFilesCommand zcat \
+	--readFilesIn $read1 $read2 \
+	--outFileNamePrefix /scratch/alpine/mheilig@xsede.org/larv/STARmapped/$read1. \
+	--outSAMtype BAM Unsorted \
+	--quantMode TranscriptomeSAM GeneCounts \
+	--peOverlapNbasesMin 8 \
+	--peOverlapMMp 0.2 \
+	--outFilterMultimapScoreRange 0 \
+	--outFilterMultimapNmax 1 
+
+
+( echo "File,Unstranded_Reads" ; for file in *ReadsPerGene.out.tab; do echo -n "$file,"; awk 'NR > 4 {sum += $2} END {print sum}' "$file"; done ) > all_unstranded_counts.csv
