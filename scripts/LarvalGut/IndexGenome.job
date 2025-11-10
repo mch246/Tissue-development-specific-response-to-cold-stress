@@ -1,0 +1,25 @@
+#!/bin/bash
+#SBATCH --account=ucb290_asc3
+#SBATCH --partition=amilan
+#SBATCH --qos=normal
+#SBATCH --nodes=1
+#SBATCH --ntasks=12
+#SBATCH --ntasks-per-node=12
+#SBATCH --time=05:00:00                                                                                                 #hour:minutes:seconds
+#SBATCH --job-name starIndex
+#SBATCH --error=starIndex_%j.err
+#SBATCH --output=starIndex_%j.out
+#SBATCH --mail-type=ALL
+##SBATCH --mail-user=mara.heilig@ucdenver.edu
+##SBATCH --mem 120G
+
+#note - this flybase genome was used for mapping for all 'regular' DE analysis
+#we performed the same step for the differential splice analysis but used the latest ensembl genome for compatibility with dexseq
+#ensembl drosophila genome: BDGP6.46
+/scratch/alpine/mheilig@xsede.org/lib/STAR-2.7.6a/source/STAR --runMode genomeGenerate \
+     --runThreadN 12 \
+     --genomeDir /scratch/alpine/mheilig@xsede.org/genome/r6.49/STARIndex \
+     --genomeFastaFiles /scratch/alpine/mheilig@xsede.org/genome/r6.49/dmel-all-chromosome-r6.49.fasta \
+     --sjdbGTFfile /scratch/alpine/mheilig@xsede.org/genome/r6.49/dmel-all-r6.49.gtf \
+     --sjdbOverhang 149 \
+     --genomeSAindexNbases 12
