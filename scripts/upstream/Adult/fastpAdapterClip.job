@@ -1,0 +1,76 @@
+#!/bin/bash
+#SBATCH --account=ucb290_asc1
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH --ntasks-per-node=4
+#SBATCH --time=01:00:00                                                                                                 #hour:minutes:seconds
+#SBATCH --job-name fastp
+#SBATCH --output=fastp.%A_%a.log
+#SBATCH --mail-type=NONE
+##SBATCH --mail-type=END
+##SBATCH --mail-user=gregory.ragland@ucdenver.edu
+# #SBATCH --mem 120G
+#SBATCH --array 0-143%48
+          #throttle to 48 simultaneous jobs
+
+cd /scratch/alpine/grra3428/tissueRnaSeq/fastq/rawData
+
+#grab the directories containing the fq files
+dataDirs=()
+for d in */ ; do
+    echo "$d"
+    mkdir -p ../trimmedData/$d
+    dataDirs+=($d)
+done
+
+
+# read file names into array
+fastqFiles=()
+for dataDir in "${dataDirs[@]}"
+do
+    echo "$dataDir"
+    newFiles=($(find $dataDir | grep "R1_001.fastq.gz"))
+    fastqFiles+=(${newFiles[@]})
+done
+#echo "${#fastqFiles[@]}"
+# 144 total forward read files (3 tissues * 4 time/temps * 4 reps * 3 sequencing runs)
+# USE ABOVE TO SET JOB ARRAY INDICES TO 0-143 (144 files, zero-based index)
+
+# set the forward read and other file names for the current array job
+fastqFile="${fastqFiles[$SLURM_ARRAY_TASK_ID]}"
+#fastqFile="${fastqFiles[0]}"
+export fastqFile
+read2=`perl -e '$var=$ENV{fastqFile}; $var =~ s/(R1_001.fastq.gz)/R2_001.fastq.gz/ ; print "$var"'`
+export read2
+#outRead1=`perl -e '$var=$ENV{fastqFile}; $var =~ s/(^.+?\/)// ; print "$var"'`
+#outRead2=`perl -e '$var=$ENV{read2}; $var =~ s/(^.+?\/)// ; print "$var"'`
+reportName=`perl -e '$var=$ENV{fastqFile}; $var =~ s/\//\-/g ; print "$var"'`
+
+
+#fastp 0.21.0
+#run fastp to trim adapters and generate quality/descriptive stats reports
+fastp -i $fastqFile \
+	-I $read2 \
+	-o ../trimmedData/$fastqFile \
+	-O ../trimmedData/$read2 \
+	--disable_quality_filtering \
+	--length_required 30 \
+	--detect_adapter_for_pe \
+	--html ../fastpReports/${reportName}.fastp.html \
+	--thread 4 
+	
+
+
+#Note - ran out of memory for one larger fq file, so had to re-run it manually in an interactive job with below commands
+
+
+#cd /scratch/alpine/grra3428/tissueRnaSeq/fastq/rawData
+#fastp -i 210603_A00405_0404_BHCJL2DSX2/44_Brain_0C_B3_R2_4_1_21_S44_L001_R1_001.fastq.gz \
+#	-I 210603_A00405_0404_BHCJL2DSX2/44_Brain_0C_B3_R2_4_1_21_S44_L001_R2_001.fastq.gz \
+#	-o ../trimmedData/210603_A00405_0404_BHCJL2DSX2/44_Brain_0C_B3_R2_4_1_21_S44_L001_R1_001.fastq.gz \
+#	-O ../trimmedData/210603_A00405_0404_BHCJL2DSX2/44_Brain_0C_B3_R2_4_1_21_S44_L001_R2_001.fastq.gz \
+#	--disable_quality_filtering \
+#	--length_required 30 \
+#	--detect_adapter_for_pe \
+#	--html ../fastpReports/210603_A00405_0404_BHCJL2DSX2-44_Brain_0C_B3_R2_4_1_21_S44_L001_R1_001.fastq.gz \
+#	--thread 4 
