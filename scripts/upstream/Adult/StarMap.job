@@ -1,0 +1,38 @@
+#!/bin/bash
+#SBATCH --account=ucb290_asc1
+#SBATCH --nodes=1
+#SBATCH --ntasks=12
+#SBATCH --ntasks-per-node=12
+#SBATCH --time=02:30:00                                                                                                 #hour:minutes:seconds
+#SBATCH --job-name starMapArray
+#SBATCH --output=starMapArray.%A_%a.log
+#SBATCH --mail-type=NONE
+##SBATCH --mail-type=END
+##SBATCH --mail-user=gregory.ragland@ucdenver.edu
+# #SBATCH --mem 120G
+#SBATCH --array 0-47
+          #no throttle
+
+
+cd /scratch/alpine/grra3428/tissueRnaSeq/fastq/concatData
+
+# read file names into array
+forwardReads=($(ls | grep "R1_001.fastq.gz"))
+read1=${forwardReads[$SLURM_ARRAY_TASK_ID]}
+#read1=${forwardReads[0]}
+export read1
+read2=`perl -e '$var=$ENV{read1}; $var =~ s/(R1_001.fastq.gz)/R2_001.fastq.gz/ ; print "$var"'`
+
+# last two filters remove all multi-mappers from output, making the file sizes much more maneagable
+# STAR version=2.7.6a
+STAR --runThreadN 12 \
+	--genomeDir /scratch/alpine/grra3428/dmelGenome/STARdmelGenome \
+	--readFilesCommand zcat \
+	--readFilesIn $read1 $read2 \
+	--outFileNamePrefix /scratch/alpine/grra3428/tissueRnaSeq/STARmapped/$read1. \
+	--outSAMtype BAM Unsorted \
+	--quantMode TranscriptomeSAM GeneCounts \
+	--peOverlapNbasesMin 8 \
+	--peOverlapMMp 0.2 \
+	--outFilterMultimapScoreRange 0 \
+	--outFilterMultimapNmax 1 
