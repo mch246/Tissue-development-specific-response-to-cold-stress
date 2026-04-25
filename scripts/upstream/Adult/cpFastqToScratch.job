@@ -1,0 +1,17 @@
+#!/bin/bash
+#SBATCH --account=ucb290_asc1
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --time=06:00:00                                                                                                 #hour:minutes:seconds
+#SBATCH --job-name copyFastq
+#SBATCH --output copyFastq.out
+#SBATCH --mail-type=BEGIN
+#SBATCH --mail-type=END
+#SBATCH --mail-user=gregory.ragland@ucdenver.edu
+# #SBATCH --mem 120G
+##SBATCH -A ucb-summit-gjr
+##SBATCH --qos condo
+
+cd /pl/active/raglandlab/Dros/DmelTissueRNAseq/DmelTissueRNAseqSpring2021
+cp -a . /scratch/alpine/grra3428/tissueRnaSeq/fastq/rawData
