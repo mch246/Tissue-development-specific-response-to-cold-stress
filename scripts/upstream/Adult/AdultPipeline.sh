@@ -4,7 +4,8 @@
 #Data had high ribo contamination and were thus sequenced in multiple runs to provide higher coverage
 #Have to start by concatenating multiple fastq.gz files
 
-cd /pl/active/raglandlab/Dros/DmelTissueRNAseq/DmelTissueRNAseqSpring2021/scripts
+#Change into diretory with scripts
+cd /path/to/scripts
 
 # copy all raw data to scratch (requires creating required scratch directories in advance)
 cpFastqToScratch.job
@@ -14,8 +15,9 @@ cpFastqToScratch.job
 sbatch fastpAdapterClip.job
 
 
-#concanate three fq files for each sample/read
-cd /scratch/alpine/grra3428/tissueRnaSeq/fastq/trimmedData/210423_A00405_0392_AHWK53DSXY
+#concanate three fq files for each sample/read.
+#data was provided in 3 separate directories (1 per run) by sequencing core. Note SRA files will likely all download in a single directory
+cd /path/to/raw/data/210423_A00405_0392_AHWK53DSXY
 
 writeDir=/scratch/alpine/grra3428/tissueRnaSeq/fastq/concatData
 
