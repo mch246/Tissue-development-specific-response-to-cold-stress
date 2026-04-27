@@ -10,13 +10,13 @@
 #SBATCH --output=starMapArray.%A_%a.log
 #SBATCH --mail-type=ALL
 ##SBATCH --mail-type=END
-#SBATCH --mail-user=mara.heilig@ucdenver.edu
+#SBATCH --mail-user=user.name@ucdenver.edu
 #SBATCH --mem 65G##only ended up using 6.16g per node
 #SBATCH --array 0-15
           #no throttle
 
 
-cd /scratch/alpine/mheilig@xsede.org/larv/trimmedData
+cd /path/to/larv/trimmedData
 
 # read file names into array
 forwardReads=($(ls | grep "R1_trimmed.fastq.gz"))
@@ -27,11 +27,11 @@ read2=`perl -e '$var=$ENV{read1}; $var =~ s/(R1_trimmed.fastq.gz)/R2_trimmed.fas
 
 # last two filters remove all multi-mappers from output, making the file sizes much more maneagable
 # STAR version=2.7.6a
-/scratch/alpine/mheilig@xsede.org/lib/STAR-2.7.6a/source/STAR --runThreadN 12 \
-	--genomeDir /scratch/alpine/mheilig@xsede.org/genome/r6.49/STARIndex \
+/path/to/STAR-2.7.6a/source/STAR --runThreadN 12 \
+	--genomeDir /path/to/genome/r6.49/STARIndex \
 	--readFilesCommand zcat \
 	--readFilesIn $read1 $read2 \
-	--outFileNamePrefix /scratch/alpine/mheilig@xsede.org/larv/STARmapped/$read1. \
+	--outFileNamePrefix /path/to/larv/STARmapped/$read1. \
 	--outSAMtype BAM Unsorted \
 	--quantMode TranscriptomeSAM GeneCounts \
 	--peOverlapNbasesMin 8 \
