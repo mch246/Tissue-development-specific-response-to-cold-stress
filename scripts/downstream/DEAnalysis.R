@@ -13,7 +13,7 @@ library(ggplot2)
 ########################RUN ADULT ANALYSIS######################################
 ################################################################################
 
-setwd('/media/raglandlab/ExtraDrive2/DmelTissueColdRNAseq/AdultTissues/ReadsPerGene-Greg')
+setwd('/path/to/AdultCounts')
 
 ######## Import transcript count data ####################
 
@@ -121,7 +121,7 @@ syms[grepl("Gut",syms)]<-0      # Gut = square
 syms[grepl("Ovary",syms)]<-1    # Ovary = circle
 syms[grepl("Brain",syms)]<-2    # Brain = triangle
 syms<-as.numeric(syms)
-#pdf('/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/AdultMDSwBadSample.pdf') #change save path
+#pdf('/AdultMDSwBadSample.pdf') #change save path
 plotMDS(table.dge, col=cols,pch=syms)
 legend(2, 4, legend=c("Gut", "Ovary","Brain"),
        pch=c(0,1,2), cex=0.8)
@@ -137,7 +137,7 @@ legend(2, -1, legend = c("21\u00B0C", "7\u00B0C", "0\u00B0C", "21\u00B0C R"),
 ########## AND remove 'bad' sample (14_Ovary_7C__exp_count) from the dataframe ##################
 
 ##get sample info (saved as DataFrameInput.csv)
-sampleInfo <- read.csv("/media/raglandlab/ExtraDrive2/DmelTissueColdRNAseq/AdultTissues/DataFrameInput.csv")
+sampleInfo <- read.csv("/path/to/AdultTissues/DataFrameInput.csv")
 #'21A' is the recovery treatment at 21C, as in '21C After'
 
 #remove row for bad sample identified above
@@ -284,7 +284,7 @@ for (tissue in tissues) {
 
 
 logCPM_adults<-logCPM ##to look at logCPM
-#write.csv(logCPM, '/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/logCPM_adult_gut.csv', row.names = TRUE)
+#write.csv(logCPM, '/path/to/logCPM_adult_gut.csv', row.names = TRUE)
 
 #Example shown with Gut but can change to "Brain" or "Ovary
 tissue="Gut" #or "Brain" or "Ovary"
@@ -694,7 +694,7 @@ AdultContrasts_pval_LFC<-cbind(AdultContrasts_pval,AdultContrasts_LFC)
 rownames(AdultContrasts_pval_LFC)<-rownames(a)
 
 #to save contrasts 
-#write.csv(AdultContrasts_pval_LFC, '/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/AdultContrasts_pval_LFC.csv')
+#write.csv(AdultContrasts_pval_LFC, '/path/to/AdultContrasts_pval_LFC.csv')
 
 ############## aggregate trajectory data into data frame for plotting
 
@@ -745,14 +745,14 @@ plotdat<-plotdat %>%
   ))
 
 plotdat_adults<-plotdat ###use for trajectory plot starting on line 1649
-#write.csv(plotdat_adults, '/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/plotdat_adults', row.names = FALSE)
+#write.csv(plotdat_adults, '/path/to/plotdat_adults', row.names = FALSE)
 
 
 ################################################################################
 ########################NOW RUN LARVAL GUT ANALYSIS#############################
 ################################################################################
 
-setwd('/media/raglandlab/ExtraDrive2/DmelTissueColdRNAseq/LarvalTissues/larv_counts')
+setwd('/path/to/LarvalCounts')
 
 #get sample information
 metadata <- read.delim("/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/MappingSeqIdsToSampleIds.txt", stringsAsFactors = FALSE, skip = 1)
@@ -892,7 +892,7 @@ dev.off()
 ########## AND remove 'bad' sample from the dataframe ##################
 
 # read in sampleInfo which is the same as metadata
-sampleInfo <- read.delim("/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/MappingSeqIdsToSampleIds.txt", stringsAsFactors = FALSE, skip = 1)
+sampleInfo <- read.delim("path/to/MappingSeqIdsToSampleIds.txt", stringsAsFactors = FALSE, skip = 1)
 sampleInfo
 
 # Rename columns to match old format
@@ -950,7 +950,7 @@ if (is.matrix(logCPM)) {
   logCPM <- as.data.frame(logCPM)
 }
 
-#write.csv(logCPM, '/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/logCPM_larval_gut.csv', row.names = TRUE)
+#write.csv(logCPM, '/path/to/logCPM_larval_gut.csv', row.names = TRUE)
 
 
 ##############################################################
@@ -1102,7 +1102,7 @@ LarvGutByContrast_trend_NAMED<-data.frame(geneID = rownames(a),
                                              lgt21Av7=f$adj.P.Val
 )
 
-#write.csv(LarvGutByContrast_trend_NAMED, '/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/LarvGutByContrast_trend_NAMED')
+#write.csv(LarvGutByContrast_trend_NAMED, '/path/to/LarvGutByContrast_trend_NAMED')
 
 ############## aggregate trajectory data into data frame for plotting
 
@@ -1611,7 +1611,7 @@ plots_either <- c(
   lapply(temps, function(temp) create_correlation_plot(either_brain, temp, "adult brain", "adult gut", "All DE"))
 )
 correl_either <- grid.arrange(grobs = plots_either, ncol = 3, top = "All DE genes")
-#ggsave(filename="/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/plots/CompositeConsecQuadDEinclusive.pdf", plot=correl_either, width=8, height=8, dpi=300)
+#ggsave(filename="/path/to/plots/CompositeConsecQuadDEinclusive.pdf", plot=correl_either, width=8, height=8, dpi=300)
 
 ### Look at additional correlations 
 # Look at genes DE in other tissue (could also be DE in adult gut)
@@ -1873,7 +1873,7 @@ combined_TRAJ_plot<-plot_grid(plot_larv_gut_TRAJ, plot_adult_gut_TRAJ, plot_adul
 
 combined_TRAJ_plot
 
-#ggsave(filename="/media/raglandlab/ExtraDrive2/mheilig/cold_ramp_exp/plots/combined_TRAJ_ALL_VERT.pdf", plot=combined_TRAJ_plot, width=4916, height=1525, unit="px", dpi=300)
+#ggsave(filename="/path/to/plots/combined_TRAJ_ALL_VERT.pdf", plot=combined_TRAJ_plot, width=4916, height=1525, unit="px", dpi=300)
 
 aligned_traj<-align_plots(plot_larv_gut_TRAJ, plot_adult_gut_TRAJ, plot_adult_ovary_TRAJ, plot_adult_brain_TRAJ, align = "h", axis = "l")
 
