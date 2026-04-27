@@ -19,7 +19,7 @@ sbatch fastpAdapterClip.job
 #data was provided in 3 separate directories (1 per run) by sequencing core. Note SRA files will likely all download in a single directory
 cd /path/to/raw/data/210423_A00405_0392_AHWK53DSXY
 
-writeDir=/scratch/alpine/grra3428/tissueRnaSeq/fastq/concatData
+writeDir=/path/to/fastq/concatData
 
 for file in *
 do
@@ -38,14 +38,14 @@ done
 #Index the dmel genome with STAR
 #STAR version=2.7.6a
 #dmel genome from flybase version r6.49
-cd /pl/active/raglandlab/Dros/DmelTissueRNAseq/DmelTissueRNAseqSpring2021/scripts
+cd /path/to/scripts
 sbatch StarIndex.job
 
 #Map concatenated reads with STAR
 #Note that reads were mapped twice
 #First to current (at the time) flybase genome for standard DE analysis
 #Later to the current enseml genome  BDGP6.46 (see note in StarIndex.job file) for compatibility with dexseq
-cd /pl/active/raglandlab/Dros/DmelTissueRNAseq/DmelTissueRNAseqSpring2021/scripts
+cd /path/to/scripts
 sbatch StarMap.job
 
 files=(`find ../210514_A00405_0400_AH5CV3DSX2/ | grep "$prefix"`)
