@@ -1,0 +1,18 @@
+#note that '21C' is 21C before treatment, and '21A' is the 21C recovery time point at the end of the ramp				
+Sequence_results_label	Sample_id	tissue	stage	temperature
+RNA 1	Gut-21-R1	gut	larva	21C
+RNA 2	Gut-21-R2	gut	larva	21C
+RNA 3	Gut-21-R3	gut	larva	21C
+RNA 4	Gut-21-R4	gut	larva	21C
+RNA 5	Gut-0-R1	gut	larva	0
+RNA 6	Gut-0-R2	gut	larva	0
+RNA 7	Gut-0-R3	gut	larva	0
+RNA 8	Gut-0-R4	gut	larva	0
+RNA 9	Gut-7-R1	gut	larva	7
+RNA 10	Gut-7-R2	gut	larva	7
+RNA 11	Gut-7-R3	gut	larva	7
+RNA 12	Gut-7-R4	gut	larva	7
+RNA 13	Gut-21A-R1	gut	larva	21A
+RNA 14	Gut-21A-R2	gut	larva	21A
+RNA 15	Gut-21A-R3	gut	larva	21A
+RNA 16	Gut-21A-R4	gut	larva	21A
