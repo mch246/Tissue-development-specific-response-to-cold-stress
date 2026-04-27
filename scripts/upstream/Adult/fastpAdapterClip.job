@@ -8,12 +8,12 @@
 #SBATCH --output=fastp.%A_%a.log
 #SBATCH --mail-type=NONE
 ##SBATCH --mail-type=END
-##SBATCH --mail-user=gregory.ragland@ucdenver.edu
+##SBATCH --mail-user=user.name@ucdenver.edu
 # #SBATCH --mem 120G
 #SBATCH --array 0-143%48
           #throttle to 48 simultaneous jobs
 
-cd /scratch/alpine/grra3428/tissueRnaSeq/fastq/rawData
+cd /path/to/tissueRnaSeq/fastq/rawData
 
 #grab the directories containing the fq files
 dataDirs=()
@@ -64,7 +64,7 @@ fastp -i $fastqFile \
 #Note - ran out of memory for one larger fq file, so had to re-run it manually in an interactive job with below commands
 
 
-#cd /scratch/alpine/grra3428/tissueRnaSeq/fastq/rawData
+#cd /path/to/tissueRnaSeq/fastq/rawData
 #fastp -i 210603_A00405_0404_BHCJL2DSX2/44_Brain_0C_B3_R2_4_1_21_S44_L001_R1_001.fastq.gz \
 #	-I 210603_A00405_0404_BHCJL2DSX2/44_Brain_0C_B3_R2_4_1_21_S44_L001_R2_001.fastq.gz \
 #	-o ../trimmedData/210603_A00405_0404_BHCJL2DSX2/44_Brain_0C_B3_R2_4_1_21_S44_L001_R1_001.fastq.gz \
