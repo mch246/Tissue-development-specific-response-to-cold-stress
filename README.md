@@ -1,7 +1,7 @@
 # Tissue-development-specific-response-to-cold-stress
 Drosophila melanogaster females were exposed to a time series of chilling temperatures that ultimately induced chill coma. We sampled adult gut, ovary and central nervous system tissues, as well as larval gut at 21oC, 7oC 0oC and then a recovery temperature of 21oC (21A). We then performed standard mRNAseq followed by DE analyses.
 
-Adult and larval experiments were performed separately. Raw reads can be found under NCBI accession ****** 
+Adult and larval experiments were performed separately. Raw reads can be found under NCBI SRA accession: PRJNA1456191 
 
 The steps for trimming, read mapping and counting can be found in the Upstream directory: [scripts/upstream](https://github.com/mch246/Tissue-development-specific-response-to-cold-stress/tree/6fbc73d93b6aad1572c1ec13112a518a0c73d090/scripts/upstream). Scripts for adult and larval analyses are separate. Adult analyses: [scripts/upstream/Adult](https://github.com/mch246/Tissue-development-specific-response-to-cold-stress/tree/6fbc73d93b6aad1572c1ec13112a518a0c73d090/scripts/upstream/Adult); larval analyses: [scripts/upstream/LarvalGut](https://github.com/mch246/Tissue-development-specific-response-to-cold-stress/tree/6fbc73d93b6aad1572c1ec13112a518a0c73d090/scripts/upstream/LarvalGut).
 
