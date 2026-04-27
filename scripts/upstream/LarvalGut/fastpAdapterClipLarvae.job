@@ -10,14 +10,14 @@
 #SBATCH --output=fastp.%A_%a.log
 ##SBATCH --mail-type=NONE
 #SBATCH --mail-type=END
-#SBATCH --mail-user=mara.heilig@ucdenver.edu
+#SBATCH --mail-user=user.name@ucdenver.edu
 ##SBATCH --mem 120G
 #SBATCH --array 0-15%16
 
 # Set the input and output directories
-inputDir="/scratch/alpine/mheilig@xsede.org/raw"
-outputDir="/scratch/alpine/mheilig@xsede.org/larv/trimmedData"
-reportDir="/scratch/alpine/mheilig@xsede.org/larv/fastpReports"
+inputDir="/path/to/raw"
+outputDir="/path/to/larv/trimmedData"
+reportDir="/path/to/larv/fastpReports"
 
 # Create output and report directories if they don't exist
 mkdir -p "$outputDir"
@@ -44,7 +44,7 @@ echo "Paired file: $read2"
 echo "[$(date)] Running fastp on $fastqFile and $read2"
 
 # Run fastp to trim adapters and generate reports
-/scratch/alpine/mheilig@xsede.org/lib/fastp/fastp -i "$fastqFile" \
+/path/to/fastp/fastp -i "$fastqFile" \
 	-I "$read2" \
 	-o "$outputDir/${reportName}_R1_trimmed.fastq.gz" \
 	-O "$outputDir/${reportName}_R2_trimmed.fastq.gz" \
