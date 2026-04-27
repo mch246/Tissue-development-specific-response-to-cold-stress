@@ -8,10 +8,11 @@
 #SBATCH --output copyFastq.out
 #SBATCH --mail-type=BEGIN
 #SBATCH --mail-type=END
-#SBATCH --mail-user=gregory.ragland@ucdenver.edu
+#SBATCH --mail-user=user.name@ucdenver.edu
 # #SBATCH --mem 120G
 ##SBATCH -A ucb-summit-gjr
 ##SBATCH --qos condo
 
-cd /pl/active/raglandlab/Dros/DmelTissueRNAseq/DmelTissueRNAseqSpring2021
+#fastq reads are in 3 separate folders for each run
+cd /path/to/DmelTissueRNAseqSpring2021
 cp -a . /scratch/alpine/grra3428/tissueRnaSeq/fastq/rawData
