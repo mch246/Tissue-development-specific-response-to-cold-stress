@@ -8,7 +8,7 @@
 #SBATCH --output=starIndex
 #SBATCH --mail-type=NONE
 ##SBATCH --mail-type=END
-##SBATCH --mail-user=gregory.ragland@ucdenver.edu
+##SBATCH --mail-user=user.name@ucdenver.edu
 # #SBATCH --mem 120G
 
 
@@ -19,8 +19,8 @@
 
 STAR --runMode genomeGenerate \
      --runThreadN 12 \
-     --genomeDir /scratch/alpine/grra3428/dmelGenome/STARdmelGenome \
-     --genomeFastaFiles /scratch/alpine/grra3428/dmelGenome/dmel-all-chromosome-r6.49.fasta \
-     --sjdbGTFfile /scratch/alpine/grra3428/dmelGenome/dmel-all-r6.49.gtf \
+     --genomeDir /path/to/dmelGenome/STARdmelGenome \
+     --genomeFastaFiles /path/to/dmelGenome/dmel-all-chromosome-r6.49.fasta \
+     --sjdbGTFfile /path/to/dmelGenome/dmel-all-r6.49.gtf \
      --sjdbOverhang 149 \
      --genomeSAindexNbases 12
