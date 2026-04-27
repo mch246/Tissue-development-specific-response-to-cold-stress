@@ -15,4 +15,4 @@
 
 #fastq reads are in 3 separate folders for each run
 cd /path/to/DmelTissueRNAseqSpring2021
-cp -a . /scratch/alpine/grra3428/tissueRnaSeq/fastq/rawData
+cp -a . /path/to/tissueRnaSeq/fastq/rawData
